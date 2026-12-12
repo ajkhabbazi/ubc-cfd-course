@@ -48,9 +48,9 @@ def FVM(h, N, mu, dPdz, MAX, TOL, omega):
 
         # south boundary
         aP = aE + aW + aS + aB
-        #wp1[-1,1:-1] = (aE*w[-1,2:] + aW*w[-1,:-2] + aS*w[-1,1:-1] - Su) / aP
-        #wp1[-1, 1:-1] = (aE * w[-1, 2:] + aW * wp1[-1, :-2] + aS * wp1[-1, 1:-1] - Su) / aP
-        wp1[-1, 1:-1] = omega * (aE * w[-1, 2:] + aW * wp1[-1, :-2] + aS * wp1[-1, 1:-1] - Su) / aP + (1 - omega) * w[-1, 1:-1]
+        #wp1[-1,1:-1] = (aE*w[-1,2:] + aW*w[-1,:-2] + aS*w[-2,1:-1] - Su) / aP
+        #wp1[-1, 1:-1] = (aE * w[-1, 2:] + aW * wp1[-1, :-2] + aS * wp1[-2, 1:-1] - Su) / aP
+        wp1[-1, 1:-1] = omega * (aE * w[-1, 2:] + aW * wp1[-1, :-2] + aS * wp1[-2, 1:-1] - Su) / aP + (1 - omega) * w[-1, 1:-1]
 
         # west boundary
         aB = 2 * mu * dy / dx
@@ -61,9 +61,9 @@ def FVM(h, N, mu, dPdz, MAX, TOL, omega):
 
         # east boundary
         aP = aW + aN + aS + aB
-        #wp1[1:-1,-1] = (aW*w[1:-1,-1] + aN*w[2:,-1] + aS*w[:-2,-1] - Su) / aP
-        #wp1[1:-1, -1] = (aW * wp1[1:-1, -1] + aN * w[2:, -1] + aS * wp1[:-2, -1] - Su) / aP
-        wp1[1:-1, -1] = omega * (aW * wp1[1:-1, -1] + aN * w[2:, -1] + aS * wp1[:-2, -1] - Su) / aP + (1 - omega) * w[1:-1, -1]
+        #wp1[1:-1,-1] = (aW*w[1:-1,-2] + aN*w[2:,-1] + aS*w[:-2,-1] - Su) / aP
+        #wp1[1:-1, -1] = (aW * wp1[1:-1, -2] + aN * w[2:, -1] + aS * wp1[:-2, -1] - Su) / aP
+        wp1[1:-1, -1] = omega * (aW * wp1[1:-1, -2] + aN * w[2:, -1] + aS * wp1[:-2, -1] - Su) / aP + (1 - omega) * w[1:-1, -1]
 
         # internal cells
         aP = aE + aW + aN + aS
